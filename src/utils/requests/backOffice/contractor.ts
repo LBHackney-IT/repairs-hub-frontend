@@ -1,15 +1,20 @@
 import { frontEndApiRequest } from '../../frontEndApiClient/requests'
 import type { ContractorOption } from '../../../models/contractorOption'
 import Contractor from '../../../models/contractor'
+import { FIVE_MINUTES, queryClient } from '../../queryClient'
 
-export const fetchContractorsRequest = async (): Promise<
-  ContractorOption[]
-> => {
-  return await frontEndApiRequest({
-    method: 'get',
-    path: '/api/contractors?getAllContractors=true',
-  })
-}
+export const allContractorsQuery = () => ({
+  queryKey: ['allContractors'],
+  queryFn: () =>
+    frontEndApiRequest<ContractorOption[]>({
+      method: 'get',
+      path: '/api/contractors?getAllContractors=true',
+    }),
+  staleTime: FIVE_MINUTES,
+})
+
+export const fetchContractorsRequest = (): Promise<ContractorOption[]> =>
+  queryClient.fetchQuery(allContractorsQuery())
 
 interface FetchContractorsWithContractsArguments {
   contractsExpiryFilterDate: Date

@@ -1,6 +1,6 @@
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { Priority } from '../../models/priority'
-import { FOUR_HOURS, queryClient } from '../queryClient'
+import { FIVE_MINUTES, FOUR_HOURS, queryClient } from '../queryClient'
 
 export interface SorCodesParams {
   tradeCode: string
@@ -43,11 +43,18 @@ export const prioritiesQuery = () => ({
 export const fetchPrioritiesRequest = () =>
   queryClient.fetchQuery(prioritiesQuery())
 
+export const tradesForPropertyQuery = (propertyReference: string) => ({
+  queryKey: ['tradesForProperty', propertyReference],
+  queryFn: () =>
+    frontEndApiRequest({
+      method: 'get',
+      path: `/api/schedule-of-rates/trades?propRef=${propertyReference}`,
+    }),
+  staleTime: FIVE_MINUTES,
+})
+
 export const fetchTradesForPropertyRequest = (propertyReference: string) =>
-  frontEndApiRequest({
-    method: 'get',
-    path: `/api/schedule-of-rates/trades?propRef=${propertyReference}`,
-  })
+  queryClient.fetchQuery(tradesForPropertyQuery(propertyReference))
 
 export const checkSorCodesRequest = (
   params: CheckSorCodesParams,
