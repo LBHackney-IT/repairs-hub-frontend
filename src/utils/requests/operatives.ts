@@ -1,7 +1,7 @@
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { FIVE_MINUTES, queryClient } from '../queryClient'
 
-export const operativesQuery = () => ({
+const operativesQuery = () => ({
   queryKey: ['operatives'],
   queryFn: () =>
     frontEndApiRequest({

@@ -4,7 +4,7 @@ import { FOUR_HOURS, queryClient } from '../../queryClient'
 
 // Trades rarely change, so keep them for the whole session. cacheTime has to
 // match staleTime, as entries nothing is subscribed to are dropped after it
-export const allTradesQuery = () => ({
+const allTradesQuery = () => ({
   queryKey: ['allTrades'],
   queryFn: () =>
     frontEndApiRequest<Trade[]>({

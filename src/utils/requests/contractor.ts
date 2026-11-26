@@ -4,7 +4,7 @@ import { formatRequestErrorMessage } from '../errorHandling/formatErrorMessage'
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { FIVE_MINUTES, queryClient } from '../queryClient'
 
-export const contractorQuery = (contractorReference: string) => ({
+const contractorQuery = (contractorReference: string) => ({
   queryKey: ['contractor', contractorReference],
   queryFn: () =>
     frontEndApiRequest<Contractor>({
@@ -47,7 +47,7 @@ export interface ContractorsByTradeParams {
   tradeCode: string
 }
 
-export const contractorsByTradeQuery = (params: ContractorsByTradeParams) => ({
+const contractorsByTradeQuery = (params: ContractorsByTradeParams) => ({
   queryKey: ['contractorsByTrade', params],
   queryFn: () =>
     frontEndApiRequest({

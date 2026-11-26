@@ -2,7 +2,7 @@ import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { CurrentUser } from '../../types/variations/types'
 import { FIVE_MINUTES, queryClient } from '../queryClient'
 
-export const hubUserQuery = () => ({
+const hubUserQuery = () => ({
   queryKey: ['hubUser'],
   queryFn: () =>
     frontEndApiRequest<CurrentUser>({

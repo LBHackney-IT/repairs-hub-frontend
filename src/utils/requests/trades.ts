@@ -3,7 +3,7 @@ import { formatRequestErrorMessage } from '../errorHandling/formatErrorMessage'
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { FOUR_HOURS, queryClient } from '../queryClient'
 
-export const workOrderFiltersQuery = () => ({
+const workOrderFiltersQuery = () => ({
   queryKey: ['workOrderFilters'],
   queryFn: () =>
     frontEndApiRequest({

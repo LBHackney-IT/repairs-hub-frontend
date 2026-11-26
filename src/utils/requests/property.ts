@@ -92,7 +92,7 @@ export const getAlertsRequest = async (
   }
 }
 
-export const propertyTenureQuery = (propertyReference: string) => ({
+const propertyTenureQuery = (propertyReference: string) => ({
   queryKey: ['property', propertyReference, 'tenure'],
   queryFn: () =>
     frontEndApiRequest<PropertyTenureResponse>({
@@ -105,7 +105,7 @@ export const propertyTenureQuery = (propertyReference: string) => ({
 export const fetchPropertyTenureRequest = (propertyReference: string) =>
   queryClient.fetchQuery(propertyTenureQuery(propertyReference))
 
-export const legalDisrepairStatusQuery = (propertyReference: string) => ({
+const legalDisrepairStatusQuery = (propertyReference: string) => ({
   queryKey: ['property', propertyReference, 'legalDisrepair'],
   queryFn: () =>
     frontEndApiRequest({
@@ -118,7 +118,7 @@ export const legalDisrepairStatusQuery = (propertyReference: string) => ({
 export const fetchLegalDisrepairStatusRequest = (propertyReference: string) =>
   queryClient.fetchQuery(legalDisrepairStatusQuery(propertyReference))
 
-export const propertyAlertsQuery = (propertyReference: string) => ({
+const propertyAlertsQuery = (propertyReference: string) => ({
   queryKey: ['property', propertyReference, 'alerts'],
   queryFn: () =>
     frontEndApiRequest<CautionaryAlertsResponse>({
@@ -144,7 +144,7 @@ export interface UpdateMainContactData {
   }
 }
 
-export const searchPropertiesQuery = (params: SearchPropertiesParams) => ({
+const searchPropertiesQuery = (params: SearchPropertiesParams) => ({
   queryKey: ['propertySearch', params],
   queryFn: () =>
     frontEndApiRequest({
@@ -158,7 +158,7 @@ export const searchPropertiesQuery = (params: SearchPropertiesParams) => ({
 export const searchPropertiesRequest = (params: SearchPropertiesParams) =>
   queryClient.fetchQuery(searchPropertiesQuery(params))
 
-export const boilerHouseQuery = (boilerHouseId: string) => ({
+const boilerHouseQuery = (boilerHouseId: string) => ({
   queryKey: ['boilerHouse', boilerHouseId],
   queryFn: () =>
     frontEndApiRequest({

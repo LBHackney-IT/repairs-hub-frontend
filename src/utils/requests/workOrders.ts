@@ -245,7 +245,7 @@ export interface BudgetCodesParams {
   contractorReference?: string
 }
 
-export const budgetCodesQuery = (params: BudgetCodesParams) => ({
+const budgetCodesQuery = (params: BudgetCodesParams) => ({
   queryKey: ['budgetCodes', params],
   queryFn: () =>
     frontEndApiRequest<BudgetCode[]>({

@@ -29,7 +29,7 @@ export const fetchSorCodesRequest = (params: SorCodesParams) =>
 
 // Priorities never change, so keep them for the whole session. cacheTime has to
 // match staleTime, as entries nothing is subscribed to are dropped after it
-export const prioritiesQuery = () => ({
+const prioritiesQuery = () => ({
   queryKey: ['priorities'],
   queryFn: () =>
     frontEndApiRequest<Priority[]>({
@@ -43,7 +43,7 @@ export const prioritiesQuery = () => ({
 export const fetchPrioritiesRequest = () =>
   queryClient.fetchQuery(prioritiesQuery())
 
-export const tradesForPropertyQuery = (propertyReference: string) => ({
+const tradesForPropertyQuery = (propertyReference: string) => ({
   queryKey: ['tradesForProperty', propertyReference],
   queryFn: () =>
     frontEndApiRequest({

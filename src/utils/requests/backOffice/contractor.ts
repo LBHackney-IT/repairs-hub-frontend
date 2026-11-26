@@ -3,7 +3,7 @@ import type { ContractorOption } from '../../../models/contractorOption'
 import Contractor from '../../../models/contractor'
 import { FIVE_MINUTES, queryClient } from '../../queryClient'
 
-export const allContractorsQuery = () => ({
+const allContractorsQuery = () => ({
   queryKey: ['allContractors'],
   queryFn: () =>
     frontEndApiRequest<ContractorOption[]>({

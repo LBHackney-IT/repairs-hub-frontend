@@ -2,7 +2,7 @@ import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { SimpleFeatureToggleResponse } from '../../pages/api/simple-feature-toggle'
 import { ONE_MINUTE, queryClient } from '../queryClient'
 
-export const simpleFeatureTogglesQuery = () => ({
+const simpleFeatureTogglesQuery = () => ({
   queryKey: ['simpleFeatureToggles'],
   queryFn: () =>
     frontEndApiRequest<SimpleFeatureToggleResponse>({
