@@ -6,7 +6,6 @@ declare global {
   namespace Cypress {
     interface Chainable {
       state(key: string): unknown
-      loginWithFollowOnAdminRole(): Chainable<void>
       loginWithAgentRole(): Chainable<void>
       loginWithContractorRole(): Chainable<void>
       loginWithAgentAndContractorRole(): Chainable<void>
@@ -49,9 +48,6 @@ const loginAs = (role: string, hubUserFixture: string) => {
   )
 }
 
-Cypress.Commands.add('loginWithFollowOnAdminRole', () =>
-  loginAs('followOnAdmin', 'user.json')
-)
 Cypress.Commands.add('loginWithAgentRole', () => loginAs('agent', 'user.json'))
 Cypress.Commands.add('loginWithContractorRole', () =>
   loginAs('contractor', 'contractor.json')

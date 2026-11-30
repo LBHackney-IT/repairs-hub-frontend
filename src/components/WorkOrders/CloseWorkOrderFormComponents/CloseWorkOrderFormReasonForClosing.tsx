@@ -14,11 +14,11 @@ interface Props {
     followOnStatus: string
     // followOnStatus: 'active' | 'inactive'
   }
-  canRaiseAFollowOn: boolean
+  canRaiseAFollowOnRequest: boolean
 }
 
 const CloseWorkOrderFormReasonForClosing = (props: Props) => {
-  const { register, errors, watch, defaultValues, canRaiseAFollowOn } = props
+  const { register, errors, watch, defaultValues, canRaiseAFollowOnRequest } = props
 
   const [showFurtherWorkRadio, setShowFurtherWorkRadio] = useState(false)
 
@@ -52,7 +52,7 @@ const CloseWorkOrderFormReasonForClosing = (props: Props) => {
           children: (
             <FurtherWorkRadio
               error={errors?.followOnStatus}
-              visible={canRaiseAFollowOn && showFurtherWorkRadio}
+              visible={canRaiseAFollowOnRequest && showFurtherWorkRadio}
               register={register}
               followOnStatus={defaultValues?.followOnStatus}
             />

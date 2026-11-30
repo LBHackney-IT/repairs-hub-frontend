@@ -163,7 +163,7 @@ const MobileWorkingCloseWorkOrderForm = ({
             register={register}
             errors={errors}
             watch={watch}
-            canRaiseAFollowOn={true}
+            canRaiseAFollowOnRequest={true}
           />
 
           <div className="govuk-form-group lbh-form-group">
