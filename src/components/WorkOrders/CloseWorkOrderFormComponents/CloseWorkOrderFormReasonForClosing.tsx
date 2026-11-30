@@ -18,7 +18,13 @@ interface Props {
 }
 
 const CloseWorkOrderFormReasonForClosing = (props: Props) => {
-  const { register, errors, watch, defaultValues, canRaiseAFollowOnRequest } = props
+  const {
+    register,
+    errors,
+    watch,
+    defaultValues,
+    canRaiseAFollowOnRequest,
+  } = props
 
   const [showFurtherWorkRadio, setShowFurtherWorkRadio] = useState(false)
 
