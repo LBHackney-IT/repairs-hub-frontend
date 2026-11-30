@@ -10,7 +10,6 @@ import {
   BUDGET_CODE_OFFICER_ROLE,
   DATA_ADMIN_ROLE,
   CONTRACT_ADMIN_ROLE,
-  FOLLOWON_ADMIN_ROLE,
   COMPLETION_APPROVAL_MANAGER_ROLE,
 } from '../../src/utils/user'
 
@@ -25,7 +24,6 @@ export type E2eRole =
   | 'agentAndBudgetCodeOfficer'
   | 'dataAdmin'
   | 'contractAdmin'
-  | 'followOnAdmin'
   | 'completionApprovalManager'
 
 // Env variables holding the Cognito group name(s) each role signs in with. Most
@@ -45,8 +43,6 @@ const ROLE_GROUP_VARIABLES: Record<E2eRole, string[]> = {
   ],
   dataAdmin: ['DATA_ADMIN_GOOGLE_GROUPNAME'],
   contractAdmin: ['CONTRACT_ADMIN_GOOGLE_GROUPNAME'],
-  // Raising a repair is an agent page, so a follow-on admin is an agent too
-  followOnAdmin: ['E2E_EXAMPLE_AGENT_GROUP', 'FOLLOWON_ADMIN_GOOGLE_GROUPNAME'],
   // Work order pages are agent pages, so an approval manager is an agent too
   completionApprovalManager: [
     'E2E_EXAMPLE_AGENT_GROUP',
@@ -66,7 +62,6 @@ const VARIABLE_ROLE: Record<string, string> = {
   BUDGET_CODE_OFFICER_GOOGLE_GROUPNAME: BUDGET_CODE_OFFICER_ROLE,
   DATA_ADMIN_GOOGLE_GROUPNAME: DATA_ADMIN_ROLE,
   CONTRACT_ADMIN_GOOGLE_GROUPNAME: CONTRACT_ADMIN_ROLE,
-  FOLLOWON_ADMIN_GOOGLE_GROUPNAME: FOLLOWON_ADMIN_ROLE,
   COMPLETION_APPROVAL_MANAGER_GOOGLE_GROUPNAME: COMPLETION_APPROVAL_MANAGER_ROLE,
 }
 

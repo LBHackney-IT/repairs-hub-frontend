@@ -7,7 +7,7 @@ import {
   canSeeWorkOrders,
   canSeeOperativeWorkOrders,
   canAssignBudgetCode,
-  canRaiseAFollowOn,
+  canRaiseAFollowOnRequest,
 } from './userPermissions'
 
 describe('canSeeAllFilters', () => {
@@ -68,14 +68,14 @@ describe('canSeeAppointmentDetailsInfo', () => {
   })
 })
 
-describe('canRaiseAFollowOn', () => {
+describe('canRaiseAFollowOnRequest', () => {
   it('returns true when user is not an external contractor', () => {
     const user = {
       name: 'Test Testerston',
       email: 'test@test.com',
       hasExternalContractorPermissions: false,
     }
-    expect(canRaiseAFollowOn(user)).toBe(true)
+    expect(canRaiseAFollowOnRequest(user)).toBe(true)
   })
 
   it('returns false when user is an external contractor', () => {
@@ -84,7 +84,7 @@ describe('canRaiseAFollowOn', () => {
       email: 'test@test.com',
       hasExternalContractorPermissions: true,
     }
-    expect(canRaiseAFollowOn(user)).toBe(false)
+    expect(canRaiseAFollowOnRequest(user)).toBe(false)
   })
 })
 

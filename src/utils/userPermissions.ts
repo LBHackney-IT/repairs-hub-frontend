@@ -41,7 +41,9 @@ export const canAccessWorkOrder = (user) => {
   )
 }
 
-export const canRaiseAFollowOn = (user) => {
+// Submitting a follow-on request when closing a work order - this does not
+// raise the follow-on work order itself, it asks for one to be raised
+export const canRaiseAFollowOnRequest = (user) => {
   // everyone except external contractors
   return !user.hasExternalContractorPermissions
 }
@@ -75,5 +77,10 @@ export const canSeeWorkOrder = (user) => {
 export const canAssignBudgetCode = (user) =>
   user.hasBudgetCodeOfficerPermissions
 
-export const canAssignFollowOnRelationship = (user) =>
-  user.hasFollowOnAdminPermissions
+export const canAssignFollowOnRelationship = (user) => {
+  return (
+    user.hasAgentPermissions ||
+    user.hasContractManagerPermissions ||
+    user.hasAuthorisationManagerPermissions
+  )
+}
