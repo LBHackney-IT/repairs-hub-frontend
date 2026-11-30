@@ -7,6 +7,7 @@ declare global {
     interface Chainable {
       state(key: string): unknown
       loginWithAgentRole(): Chainable<void>
+      selectNotFollowOn(): Chainable<void>
       loginWithContractorRole(): Chainable<void>
       loginWithAgentAndContractorRole(): Chainable<void>
       loginWithMultipleContractorRole(): Chainable<void>
@@ -49,6 +50,12 @@ const loginAs = (role: string, hubUserFixture: string) => {
 }
 
 Cypress.Commands.add('loginWithAgentRole', () => loginAs('agent', 'user.json'))
+
+// The raise repair form asks every user who can raise a work order
+// "Is this for follow on works?" - answers "No"
+Cypress.Commands.add('selectNotFollowOn', () => {
+  cy.get('[data-testid="isFollowOn"][value="false"]').check()
+})
 Cypress.Commands.add('loginWithContractorRole', () =>
   loginAs('contractor', 'contractor.json')
 )
