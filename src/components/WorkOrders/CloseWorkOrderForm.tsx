@@ -18,7 +18,7 @@ import FollowOnRequestTypeOfWorkForm from './CloseWorkOrderFormComponents/Follow
 import FollowOnRequestMaterialsForm from './CloseWorkOrderFormComponents/FollowOnRequestMaterialsForm'
 import CloseWorkOrderFormReasonForClosing from './CloseWorkOrderFormComponents/CloseWorkOrderFormReasonForClosing'
 import ControlledFileInput from '../WorkOrder/Photos/ControlledFileInput'
-import { canRaiseAFollowOn } from '../../utils/userPermissions'
+import { canRaiseAFollowOnRequest } from '../../utils/userPermissions'
 import UserContext from '../UserContext'
 import FollowOnRequestMaterialsSupervisorCalledForm from './CloseWorkOrderFormComponents/FollowOnRequestMaterialsSupervisorCalledForm'
 import { Operative } from '../../models/operativeModel'
@@ -131,7 +131,7 @@ const CloseWorkOrderForm = (props: Props) => {
           errors={errors}
           watch={watch}
           defaultValues={{ reason, followOnStatus }}
-          canRaiseAFollowOn={canRaiseAFollowOn(user)}
+          canRaiseAFollowOnRequest={canRaiseAFollowOnRequest(user)}
         />
 
         {showFurtherWorkFields && (

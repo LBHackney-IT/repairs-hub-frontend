@@ -260,6 +260,7 @@ describe('Raise repair form', () => {
           cy.get('[data-testid=callerName]').type('Test Caller')
           cy.get('[data-testid=contactNumber]').type('12345678910')
 
+          cy.selectNotFollowOn()
           cy.get('[type="submit"]').contains('Create work order').click()
         })
 
@@ -387,6 +388,7 @@ describe('Raise repair form', () => {
       cy.get('[data-testid=callerName]').type('Test Caller')
       cy.get('[data-testid=contactNumber]').type('12345678910')
 
+      cy.selectNotFollowOn()
       cy.get('[type="submit"]').contains('Create work order').click()
     })
 
@@ -514,6 +516,7 @@ describe('Raise repair form', () => {
     cy.get('#contactNumber').type('1', { force: true })
 
     // Submit form for high cost (over raise limit) authorisation
+    cy.selectNotFollowOn()
     cy.get('[type="submit"]').contains('Create work order').click()
 
     cy.wait('@apiCheck')
@@ -585,6 +588,7 @@ describe('Raise repair form', () => {
       cy.get('[data-testid=callerName]').type('Test Caller')
       cy.get('[data-testid=contactNumber]').type('1')
 
+      cy.selectNotFollowOn()
       cy.get('[type="submit"]')
         .contains('Create work order')
         .click({ force: true })
