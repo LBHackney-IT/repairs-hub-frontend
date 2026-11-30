@@ -186,6 +186,7 @@ describe('Schedule appointment form', () => {
           .clear({ force: true })
           .type('07788659111', { force: true })
 
+        cy.selectNotFollowOn()
         cy.get('[type="submit"]')
           .contains('Create work order')
           .click({ force: true })
@@ -446,6 +447,7 @@ describe('Schedule appointment form', () => {
       cy.get('#contactNumber')
         .clear({ force: true })
         .type('07788659111', { force: true })
+      cy.selectNotFollowOn()
       cy.get('[type="submit"]')
         .contains('Create work order')
         .click({ force: true })

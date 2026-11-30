@@ -21,7 +21,6 @@ const GROUPS = {
   budgetCodeOfficer: 'test-budget-code-officers',
   dataAdmin: 'test-data-admins',
   contractAdmin: 'test-contract-admins',
-  followOnAdmin: 'test-followon-admins',
   completionApprovalManager: 'test-completion-approval-managers',
 }
 
@@ -38,7 +37,6 @@ const NO_PERMISSIONS: Permissions = {
   hasBudgetCodeOfficerPermissions: false,
   hasDataAdminPermissions: false,
   hasContractAdminPermissions: false,
-  hasFollowOnAdminPermissions: false,
   hasCompletionApprovalManagerPermissions: false,
   hasAnyPermissions: false,
 }
@@ -61,7 +59,6 @@ describe('buildUser', () => {
     process.env.BUDGET_CODE_OFFICER_GOOGLE_GROUPNAME = GROUPS.budgetCodeOfficer
     process.env.DATA_ADMIN_GOOGLE_GROUPNAME = GROUPS.dataAdmin
     process.env.CONTRACT_ADMIN_GOOGLE_GROUPNAME = GROUPS.contractAdmin
-    process.env.FOLLOWON_ADMIN_GOOGLE_GROUPNAME = GROUPS.followOnAdmin
     process.env.COMPLETION_APPROVAL_MANAGER_GOOGLE_GROUPNAME =
       GROUPS.completionApprovalManager
   })
@@ -130,11 +127,6 @@ describe('buildUser', () => {
         'contract admin',
         GROUPS.contractAdmin,
         { hasContractAdminPermissions: true, hasAnyPermissions: true },
-      ],
-      [
-        'follow-on admin',
-        GROUPS.followOnAdmin,
-        { hasFollowOnAdminPermissions: true, hasAnyPermissions: true },
       ],
       [
         'completion approval manager',
