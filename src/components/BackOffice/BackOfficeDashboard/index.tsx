@@ -18,6 +18,10 @@ const links = [
     description: 'DRS Sync Retry',
     link: '/backoffice/drs-sync',
   },
+  {
+    description: 'Resend work order to Bonus Calc',
+    link: '/backoffice/resend-to-bonus-calc',
+  },
 ]
 
 const BackOfficeDashboard = () => {
