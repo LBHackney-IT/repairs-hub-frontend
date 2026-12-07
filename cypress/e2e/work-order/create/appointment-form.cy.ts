@@ -159,7 +159,7 @@ describe('Schedule appointment form', () => {
 
       cy.contains('a', 'Raise a work order on this dwelling').click()
 
-      cy.wait(['@property', '@priorities', '@trades'])
+      cy.wait(['@priorities', '@trades'])
 
       cy.get('#repair-request-form').within(() => {
         cy.get('#trade').type('Plumbing - PL')
@@ -421,7 +421,7 @@ describe('Schedule appointment form', () => {
 
       cy.contains('a', 'Raise a work order on this dwelling').click()
 
-      cy.wait(['@property', '@priorities', '@trades'])
+      cy.wait(['@priorities', '@trades'])
 
       cy.get('#trade').type('Plumbing - PL')
 
