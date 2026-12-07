@@ -8,7 +8,6 @@ export const OPERATIVE_ROLE = 'operative'
 export const BUDGET_CODE_OFFICER_ROLE = 'budget_code_officer'
 export const DATA_ADMIN_ROLE = 'data_admin'
 export const CONTRACT_ADMIN_ROLE = 'contract_admin'
-export const FOLLOWON_ADMIN_ROLE = 'followon_admin'
 export const COMPLETION_APPROVAL_MANAGER_ROLE = 'completion_approval_manager'
 
 export const ALL_ROLES = [
@@ -21,7 +20,6 @@ export const ALL_ROLES = [
   BUDGET_CODE_OFFICER_ROLE,
   DATA_ADMIN_ROLE,
   CONTRACT_ADMIN_ROLE,
-  FOLLOWON_ADMIN_ROLE,
   DLO_CONTRACTOR_ROLE,
   COMPLETION_APPROVAL_MANAGER_ROLE,
 ]
@@ -39,7 +37,6 @@ export const buildUser = (
     BUDGET_CODE_OFFICER_GOOGLE_GROUPNAME,
     DATA_ADMIN_GOOGLE_GROUPNAME,
     CONTRACT_ADMIN_GOOGLE_GROUPNAME,
-    FOLLOWON_ADMIN_GOOGLE_GROUPNAME,
     DLO_CONTRACTOR_GOOGLE_GROUPNAME,
     COMPLETION_APPROVAL_MANAGER_GOOGLE_GROUPNAME,
   } = process.env
@@ -99,10 +96,6 @@ export const buildUser = (
         roles.add(CONTRACT_ADMIN_ROLE)
       }
 
-      if (isFollowOnAdminGroupName(groupName)) {
-        roles.add(FOLLOWON_ADMIN_ROLE)
-      }
-
       if (isCompletionApprovalManagerGroupName(groupName)) {
         roles.add(COMPLETION_APPROVAL_MANAGER_ROLE)
       }
@@ -138,9 +131,6 @@ export const buildUser = (
   const isContractAdminGroupName = (groupName: string) =>
     groupName === CONTRACT_ADMIN_GOOGLE_GROUPNAME
 
-  const isFollowOnAdminGroupName = (groupName: string) =>
-    groupName === FOLLOWON_ADMIN_GOOGLE_GROUPNAME
-
   const isCompletionApprovalManagerGroupName = (groupName: string) =>
     groupName === COMPLETION_APPROVAL_MANAGER_GOOGLE_GROUPNAME
 
@@ -159,7 +149,6 @@ export const buildUser = (
       isBudgetCodeOfficerGroupName(groupName) ||
       isDataAdminGroupName(groupName) ||
       isContractAdminGroupName(groupName) ||
-      isFollowOnAdminGroupName(groupName) ||
       isCompletionApprovalManagerGroupName(groupName)
   )
 
@@ -193,7 +182,6 @@ export const buildUser = (
     hasBudgetCodeOfficerPermissions: hasRole(BUDGET_CODE_OFFICER_ROLE),
     hasDataAdminPermissions: hasRole(DATA_ADMIN_ROLE),
     hasContractAdminPermissions: hasRole(CONTRACT_ADMIN_ROLE),
-    hasFollowOnAdminPermissions: hasRole(FOLLOWON_ADMIN_ROLE),
     hasCompletionApprovalManagerPermissions: hasRole(
       COMPLETION_APPROVAL_MANAGER_ROLE
     ),

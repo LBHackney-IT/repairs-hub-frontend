@@ -65,7 +65,7 @@ export const getContactDetailsRequest = async (
   }
 }
 
-export const getAlertsRequest = async (
+export const getCautionaryAlertsRequest = async (
   propertyReference
 ): Promise<ApiResponseType<CautionaryAlertsResponse>> => {
   try {
@@ -108,15 +108,34 @@ export const fetchPropertyTenureRequest = (propertyReference: string) =>
 const legalDisrepairStatusQuery = (propertyReference: string) => ({
   queryKey: ['property', propertyReference, 'legalDisrepair'],
   queryFn: () =>
-    frontEndApiRequest({
+    frontEndApiRequest<{ propertyIsInLegalDisrepair: boolean }>({
       method: 'get',
       path: `/api/properties/legalDisrepair/${propertyReference}`,
     }),
   staleTime: FIVE_MINUTES,
 })
 
-export const fetchLegalDisrepairStatusRequest = (propertyReference: string) =>
-  queryClient.fetchQuery(legalDisrepairStatusQuery(propertyReference))
+export const getLegalDisrepairStatusRequest = async (
+  propertyReference: string
+): Promise<ApiResponseType<{ propertyIsInLegalDisrepair: boolean }>> => {
+  try {
+    const status = await queryClient.fetchQuery(
+      legalDisrepairStatusQuery(propertyReference)
+    )
+
+    return { success: true, response: status, error: null }
+  } catch (e) {
+    console.error('Error loading legal disrepair status:', e.response)
+
+    return {
+      success: false,
+      response: null,
+      error: new APIResponseError(
+        `Error loading legal disrepair status: ${e.response?.status} with message: ${e.response?.data?.message}`
+      ),
+    }
+  }
+}
 
 const propertyAlertsQuery = (propertyReference: string) => ({
   queryKey: ['property', propertyReference, 'alerts'],

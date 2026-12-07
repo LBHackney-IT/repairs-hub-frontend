@@ -153,6 +153,7 @@ describe('Raise repair form', () => {
         cy.get('[data-testid=callerName]').type('Test Caller')
         cy.get('[data-testid=contactNumber]').type('12345678910')
 
+        cy.selectNotFollowOn()
         cy.get('[type="submit"]').contains('Create work order').click()
       })
 
