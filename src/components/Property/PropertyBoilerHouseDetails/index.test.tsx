@@ -2,12 +2,15 @@ import axios from 'axios'
 
 import PropertyBoilerHouseDetails from '.'
 import { render, screen, waitFor } from '@testing-library/react'
+import { queryClient } from '@/utils/queryClient'
 
 jest.mock('axios', () => jest.fn())
 
 const mockAxios = (axios as unknown) as jest.Mock
 
 describe('PropertyBoilerHouseDetails', () => {
+  beforeEach(() => queryClient.clear())
+
   it('renders nothing while loading', () => {
     mockAxios.mockReturnValueOnce(new Promise(() => {}))
 

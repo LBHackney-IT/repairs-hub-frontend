@@ -6,12 +6,11 @@ import WorkOrdersHistoryTable from './WorkOrdersHistoryTable'
 import { agent } from 'factories/agent'
 import { contractManager } from 'factories/contract_manager'
 import { authorisationManager } from 'factories/authorisation_manager'
-import {
-  fetchWorkOrderFiltersRequest,
-  fetchWorkOrdersRequest,
-} from '@/requests/workOrders'
+import { fetchWorkOrdersRequest } from '@/requests/workOrders'
+import { fetchWorkOrderFiltersRequest } from '@/requests/trades'
 
 jest.mock('@/requests/workOrders')
+jest.mock('@/requests/trades')
 
 const mockFetchWorkOrderFilters = fetchWorkOrderFiltersRequest as jest.Mock
 const mockFetchWorkOrders = fetchWorkOrdersRequest as jest.Mock
