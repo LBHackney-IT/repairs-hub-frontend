@@ -1,10 +1,18 @@
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
+import { FIVE_MINUTES, queryClient } from '../queryClient'
+
+const operativesQuery = () => ({
+  queryKey: ['operatives'],
+  queryFn: () =>
+    frontEndApiRequest({
+      method: 'get',
+      path: `/api/operatives`,
+    }),
+  staleTime: FIVE_MINUTES,
+})
 
 export const fetchOperativesRequest = () =>
-  frontEndApiRequest({
-    method: 'get',
-    path: `/api/operatives`,
-  })
+  queryClient.fetchQuery(operativesQuery())
 
 export const fetchOperativeAppointmentsRequest = (
   operativePayrollNumber: string,

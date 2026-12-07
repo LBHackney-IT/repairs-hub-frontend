@@ -6,6 +6,7 @@ import ContractsDashboard from './index'
 import { mockContracts, mockInactiveContracts } from './mockContractsData'
 
 jest.mock('react-query', () => ({
+  ...jest.requireActual('react-query'),
   useQuery: jest.fn(),
 }))
 

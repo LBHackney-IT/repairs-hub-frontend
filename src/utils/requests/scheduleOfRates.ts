@@ -1,5 +1,6 @@
 import { frontEndApiRequest } from '../frontEndApiClient/requests'
 import { Priority } from '../../models/priority'
+import { FIVE_MINUTES, FOUR_HOURS, queryClient } from '../queryClient'
 
 export interface SorCodesParams {
   tradeCode: string
@@ -26,17 +27,34 @@ export const fetchSorCodesRequest = (params: SorCodesParams) =>
     params,
   })
 
+// Priorities never change, so keep them for the whole session. cacheTime has to
+// match staleTime, as entries nothing is subscribed to are dropped after it
+const prioritiesQuery = () => ({
+  queryKey: ['priorities'],
+  queryFn: () =>
+    frontEndApiRequest<Priority[]>({
+      method: 'get',
+      path: `/api/schedule-of-rates/priorities`,
+    }),
+  staleTime: FOUR_HOURS,
+  cacheTime: FOUR_HOURS,
+})
+
 export const fetchPrioritiesRequest = () =>
-  frontEndApiRequest<Priority[]>({
-    method: 'get',
-    path: `/api/schedule-of-rates/priorities`,
-  })
+  queryClient.fetchQuery(prioritiesQuery())
+
+const tradesForPropertyQuery = (propertyReference: string) => ({
+  queryKey: ['tradesForProperty', propertyReference],
+  queryFn: () =>
+    frontEndApiRequest({
+      method: 'get',
+      path: `/api/schedule-of-rates/trades?propRef=${propertyReference}`,
+    }),
+  staleTime: FIVE_MINUTES,
+})
 
 export const fetchTradesForPropertyRequest = (propertyReference: string) =>
-  frontEndApiRequest({
-    method: 'get',
-    path: `/api/schedule-of-rates/trades?propRef=${propertyReference}`,
-  })
+  queryClient.fetchQuery(tradesForPropertyQuery(propertyReference))
 
 export const checkSorCodesRequest = (
   params: CheckSorCodesParams,

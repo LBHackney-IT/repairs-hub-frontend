@@ -5,7 +5,7 @@ const mockUseQueryResult = {
 }
 
 jest.mock('react-query', () => ({
-  QueryClient: jest.fn(),
+  ...jest.requireActual('react-query'),
   QueryClientProvider: ({ children }) => children,
   useQuery: () => mockUseQueryResult,
 }))
