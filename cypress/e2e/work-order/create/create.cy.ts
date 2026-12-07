@@ -178,6 +178,10 @@ describe('Raise repair form', () => {
       'Please enter a repair description'
     )
 
+    cy.contains('.govuk-form-group', 'Is this for follow on works?')
+      .find('.govuk-error-message')
+      .contains('Please select an option')
+
     cy.get('#trade').type('Plumbing - PL')
 
     cy.wait('@contractorsRequest')
@@ -753,6 +757,7 @@ describe('Raise repair form', () => {
     cy.get('[data-testid=contactNumber]').type('12345678910')
     // })
 
+    cy.selectNotFollowOn()
     cy.get('[type="submit"]').contains('Create work order').click()
 
     cy.wait('@apiCheck', { timeout: 7000 }).then(({ request }) => {
@@ -873,8 +878,8 @@ describe('Raise repair form', () => {
       .should('have.attr', 'href', '/')
   })
 
-  it('Hides follow-on fields when user doesnt have permissions', () => {
-    cy.loginWithAgentRole()
+  it('Shows follow-on fields to a contract manager', () => {
+    cy.loginWithContractManagerRole()
 
     cy.visit('/properties/00012345/raise-repair/new')
     cy.wait([
@@ -889,6 +894,6 @@ describe('Raise repair form', () => {
     cy.contains(
       '.govuk-fieldset__legend',
       'Is this for follow on works?'
-    ).should('not.exist')
+    ).should('exist')
   })
 })

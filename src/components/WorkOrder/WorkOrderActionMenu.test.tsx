@@ -120,7 +120,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'In Progress' })
@@ -171,7 +170,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'In Progress' })
@@ -220,7 +218,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'Variation Pending Approval' })
@@ -270,7 +267,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'Authorisation Pending Approval' })
@@ -323,7 +319,6 @@ describe('WorkOrderActionMenu', () => {
       'operative',
       'budget_code_officer',
       'contract_admin',
-      'followon_admin',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'Completion Pending Approval' })
 
@@ -374,7 +369,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'In Progress' })
@@ -425,7 +419,6 @@ describe('WorkOrderActionMenu', () => {
       'budget_code_officer',
       'data_admin',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'In Progress' })
@@ -469,7 +462,6 @@ describe('WorkOrderActionMenu', () => {
       'operative',
       'budget_code_officer',
       'contract_admin',
-      'followon_admin',
       'completion_approval_manager',
     ])('is not shown to the %s role', (role) => {
       renderMenu({ roles: [role], status: 'In Progress' })

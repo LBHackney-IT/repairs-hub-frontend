@@ -61,7 +61,6 @@ const PropertyView = ({ propertyReference }: Props) => {
           tenure={tenure ?? ({} as Tenure)}
           showLegalDisrepairFlag={isInLegalDisrepair}
           legalDisrepairError={legalDisrepairError}
-          showUnderWarrantyFlag={property.isUnderWarranty}
           showHealthAndSafetyFlag={
             simpleFeatureToggles?.enableHealthAndSafetyFlag
           }

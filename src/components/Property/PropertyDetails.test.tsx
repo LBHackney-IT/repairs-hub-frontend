@@ -23,7 +23,7 @@ const property = {
     subTypeDescription: 'Dwelling',
   },
   canRaiseRepair: true,
-  isUnderWarranty: false,
+  warrantyStatus: null,
 } as Property
 
 const tenure = {
@@ -55,7 +55,8 @@ const renderPropertyDetails = (
   )
 
 const LEGAL_DISREPAIR_FLAG = 'This property is currently under legal disrepair'
-const UNDER_WARRANTY_FLAG = 'This property is under warranty'
+const WARRANTY_FLAG = 'Property under warranty period'
+const DEFECTS_FLAG = 'Property under defects period'
 const HEALTH_AND_SAFETY_FLAG = 'Health & Safety Hazard'
 
 describe('PropertyDetails component', () => {
@@ -137,7 +138,8 @@ describe('PropertyDetails component', () => {
       renderPropertyDetails()
 
       expect(screen.queryByText(LEGAL_DISREPAIR_FLAG)).not.toBeInTheDocument()
-      expect(screen.queryByText(UNDER_WARRANTY_FLAG)).not.toBeInTheDocument()
+      expect(screen.queryByText(WARRANTY_FLAG)).not.toBeInTheDocument()
+      expect(screen.queryByText(DEFECTS_FLAG)).not.toBeInTheDocument()
       expect(screen.queryByText(HEALTH_AND_SAFETY_FLAG)).not.toBeInTheDocument()
     })
 
@@ -157,12 +159,6 @@ describe('PropertyDetails component', () => {
       )
     })
 
-    it('shows the under warranty flag', () => {
-      renderPropertyDetails({ showUnderWarrantyFlag: true })
-
-      expect(screen.getByText(UNDER_WARRANTY_FLAG)).toBeInTheDocument()
-    })
-
     it('shows the health and safety flag with the property message', () => {
       renderPropertyDetails({
         property: {
@@ -174,6 +170,60 @@ describe('PropertyDetails component', () => {
 
       expect(screen.getByText(HEALTH_AND_SAFETY_FLAG)).toBeInTheDocument()
       expect(screen.getByText('Asbestos in loft')).toBeInTheDocument()
+    })
+  })
+
+  describe('warranty status flag', () => {
+    const originalSpreadsheetId =
+      process.env.NEXT_PUBLIC_WARRANTIES_SPREADSHEET_ID
+
+    beforeEach(() => {
+      process.env.NEXT_PUBLIC_WARRANTIES_SPREADSHEET_ID = 'test-spreadsheet-id'
+    })
+
+    afterEach(() => {
+      process.env.NEXT_PUBLIC_WARRANTIES_SPREADSHEET_ID = originalSpreadsheetId
+    })
+
+    it('shows the warranty notice with a link to the spreadsheet', () => {
+      renderPropertyDetails({
+        property: { ...property, warrantyStatus: 'WARRANTIES' },
+      })
+
+      expect(screen.getByText(WARRANTY_FLAG)).toBeInTheDocument()
+      expect(
+        screen.getByText(/This property is currently under a warranty period/)
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('link', {
+          name: 'New Property Warranties Spreadsheet',
+        })
+      ).toHaveAttribute(
+        'href',
+        'https://docs.google.com/spreadsheets/d/test-spreadsheet-id?gid=0'
+      )
+    })
+
+    it('shows the defects notice', () => {
+      renderPropertyDetails({
+        property: { ...property, warrantyStatus: 'DEFECTS' },
+      })
+
+      expect(screen.getByText(DEFECTS_FLAG)).toBeInTheDocument()
+      expect(
+        screen.getByText(/This property is currently under a defects period/)
+      ).toBeInTheDocument()
+    })
+
+    it('shows an error notice when the status is invalid', () => {
+      renderPropertyDetails({
+        property: { ...property, warrantyStatus: 'blah' },
+      })
+
+      expect(
+        screen.getByText('Error: Invalid Defects & Warranties Status')
+      ).toBeInTheDocument()
+      expect(screen.getByText(/Invalid status:/)).toBeInTheDocument()
     })
   })
 

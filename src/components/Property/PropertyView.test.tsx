@@ -47,7 +47,7 @@ const property = {
     subTypeDescription: 'Dwelling',
   },
   canRaiseRepair: true,
-  isUnderWarranty: false,
+  warrantyStatus: null,
 } as Property
 
 const tenure = {
@@ -237,15 +237,17 @@ describe('PropertyView component', () => {
     })
   })
 
-  it('shows the under warranty flag when the property is under warranty', () => {
+  it('shows the warranty flag when the property is under warranty', () => {
     mockHooks({
-      propertyTenure: { property: { ...property, isUnderWarranty: true } },
+      propertyTenure: {
+        property: { ...property, warrantyStatus: 'WARRANTIES' },
+      },
     })
 
     render(<PropertyView propertyReference="00012345" />)
 
     expect(
-      screen.getByText('This property is under warranty')
+      screen.getByText('Property under warranty period')
     ).toBeInTheDocument()
   })
 

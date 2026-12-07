@@ -6,18 +6,17 @@ import BackButton from '../Layout/BackButton'
 import { isCurrentTimeOutOfHours } from '@/utils/helpers/completionDateTimes'
 import Link from 'next/link'
 import LegalDisrepairFlag from './LegalDisrepairFlag'
-import UnderWarrantyFlag from './UnderWarrantyFlag'
 import { Property, Tenure } from '../../models/propertyTenure'
 import { CautionaryAlert } from '../../models/cautionaryAlerts'
 import { HealthAndSafetyHazardAlert } from '../Alerts/HealthAndSafetyHazardAlert'
 import ErrorMessage from '../Errors/ErrorMessage'
+import WarrantyStatusFlag from './WarrantyStatusFlag'
 
 interface PropertyDetailsProps {
   property: Property
   tenure: Tenure
   showLegalDisrepairFlag?: boolean
   legalDisrepairError?: string | null
-  showUnderWarrantyFlag?: boolean
   showHealthAndSafetyFlag?: boolean
   alerts: CautionaryAlert[]
   alertsLoading: boolean
@@ -29,7 +28,6 @@ const PropertyDetails = ({
   property,
   showLegalDisrepairFlag = false,
   legalDisrepairError = null,
-  showUnderWarrantyFlag = false,
   showHealthAndSafetyFlag = false,
   alerts,
   alertsLoading,
@@ -50,7 +48,8 @@ const PropertyDetails = ({
       />
     )}
 
-    {showUnderWarrantyFlag && <UnderWarrantyFlag />}
+    <WarrantyStatusFlag status={property.warrantyStatus} />
+
     <div>
       <RaiseWorkOrderStatus
         canRaiseRepair={property.canRaiseRepair}
