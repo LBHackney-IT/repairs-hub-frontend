@@ -115,7 +115,7 @@ describe('Raise repair form', () => {
   })
 
   it('Creates repair with follow-on parent', () => {
-    cy.loginWithFollowOnAdminRole()
+    cy.loginWithAgentRole()
 
     cy.visit('/properties/00012345/raise-repair/new')
     cy.wait([
@@ -268,7 +268,7 @@ describe('Raise repair form', () => {
   })
 
   it('Creates repair with Awaabs Damp & mould', () => {
-    cy.loginWithFollowOnAdminRole()
+    cy.loginWithAgentRole()
 
     cy.visit('/properties/00012345/raise-repair/new')
     cy.wait([
@@ -412,7 +412,7 @@ describe('Raise repair form', () => {
   })
 
   it('Creates repair with multiple Awaabs law reasons', () => {
-    cy.loginWithFollowOnAdminRole()
+    cy.loginWithAgentRole()
 
     cy.visit('/properties/00012345/raise-repair/new')
     cy.wait([
