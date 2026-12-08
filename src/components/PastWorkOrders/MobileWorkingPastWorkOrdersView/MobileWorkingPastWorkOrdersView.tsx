@@ -14,6 +14,7 @@ import {
   WorkOrdersType,
 } from '@/root/src/types/variations/types'
 import { fetchOperativeAppointmentsRequest } from '@/requests/operatives'
+import { formatRequestErrorMessage } from '@/utils/errorHandling/formatErrorMessage'
 
 const MobileWorkingPastWorkOrdersView = ({ currentUser }) => {
   const currentDate = beginningOfDay(new Date())
@@ -55,9 +56,7 @@ const MobileWorkingPastWorkOrdersView = ({ currentUser }) => {
     } catch (e) {
       setSortedWorkOrders(null)
       console.error('An error has occured:', e)
-      setError(
-        `Request failed with status code: ${e.response?.status} with message: ${e.response?.data?.message}`
-      )
+      setError(formatRequestErrorMessage(e))
     }
     setIsLoading(false)
   }

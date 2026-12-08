@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { Link } from '../types'
 import faultTolerantRequest from './faultTolerantRequest'
+import { formatRequestErrorMessage } from '@/utils/errorHandling/formatErrorMessage'
 
 const uploadFilesToS3 = async (
   files: File[],
@@ -21,7 +22,7 @@ const uploadFilesToS3 = async (
   } catch (error) {
     return {
       success: false,
-      error: 'Some photos failed to upload. Please try again. ' + error,
+      error: formatRequestErrorMessage(error, 'upload photos'),
     }
   }
 
@@ -51,7 +52,8 @@ const uploadFileToS3 = async (
           'with error',
           JSON.stringify({ name: err.name, message: err.message })
         )
-        throw Error('Failed to upload file: ' + err)
+        // Rethrown as-is so the formatter can read the response status
+        throw err
       })
   )
 

@@ -17,6 +17,7 @@ import {
   SorContractsMode,
   saveContractChangesToDatabaseRequest,
 } from '@/requests/backOffice/sorContracts'
+import { formatRequestErrorMessage } from '@/utils/errorHandling/formatErrorMessage'
 
 import { DataList } from '../../Form'
 
@@ -173,12 +174,7 @@ const SORContracts = () => {
       .catch((err) => {
         console.error(err)
 
-        if (err?.response?.data?.message !== null) {
-          setRequestError(err?.response?.data?.message)
-          return
-        }
-
-        setRequestError(err)
+        setRequestError(formatRequestErrorMessage(err))
       })
       .finally(() => {
         setLoading(false)

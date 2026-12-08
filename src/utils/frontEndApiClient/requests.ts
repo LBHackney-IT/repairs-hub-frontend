@@ -1,4 +1,5 @@
 import axios, { AxiosRequestConfig, Method } from 'axios'
+import { ApiRequestError } from '../errorHandling/formatErrorMessage'
 
 // Only relative paths to this app's own /api routes may be requested, so that
 // user-controlled values interpolated into a path can't redirect the request.
@@ -54,7 +55,12 @@ export const frontEndApiRequest = async <T = any>({
     config.params = params
   }
 
-  const { data } = await axios(config)
+  try {
+    const { data } = await axios(config)
 
-  return data
+    return data
+  } catch (error) {
+    // Gives every failed request the same readable message
+    throw new ApiRequestError(error)
+  }
 }

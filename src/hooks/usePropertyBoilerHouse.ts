@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchBoilerHouseRequest } from '@/requests/property'
+import { formatRequestErrorMessage } from '@/utils/errorHandling/formatErrorMessage'
 
 type BoilerHouse = {
   propertyReference: string
@@ -23,7 +24,7 @@ export const usePropertyBoilerHouse = (boilerHouseId: string) => {
         console.error(error)
 
         setBoilerHouseError(
-          `Error loading boiler house details status ${error.response?.status} with message: ${error.response?.data?.message}`
+          formatRequestErrorMessage(error, 'load boiler house details')
         )
       })
       .finally(() => {

@@ -1,11 +1,9 @@
 import * as HttpStatus from 'http-status-codes'
 import type { NextApiRequest, NextApiResponse } from 'next'
-import {
-  authoriseServiceAPIRequest,
-  externalAPIRequest,
-} from '@/utils/serviceApiClient'
+import { externalAPIRequest } from '@/utils/apiClients'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
 
-export default authoriseServiceAPIRequest(
+export default authenticatedApiRoute(
   async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method !== 'DELETE' && req.method !== 'PATCH') return
 
@@ -36,14 +34,7 @@ export default authoriseServiceAPIRequest(
       }
     }
 
-    try {
-      const data = await externalAPIRequest(req)
-      res.status(HttpStatus.OK).json(data)
-    } catch (error) {
-      const errorToThrow: Error & { response?: unknown } = new Error(error)
-
-      errorToThrow.response = error.response
-      throw errorToThrow
-    }
+    const data = await externalAPIRequest(req)
+    res.status(HttpStatus.OK).json(data)
   }
 )

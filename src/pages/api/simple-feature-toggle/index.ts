@@ -1,5 +1,5 @@
 import * as HttpStatus from 'http-status-codes'
-import { authoriseServiceAPIRequest } from '@/utils/serviceApiClient'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
 
 export interface SimpleFeatureToggleResponse {
   googleTagManagerEnabled: boolean
@@ -9,7 +9,7 @@ export interface SimpleFeatureToggleResponse {
   enableCompletionApprovalStep: boolean
 }
 
-export default authoriseServiceAPIRequest(async (req, res) => {
+export default authenticatedApiRoute(async (req, res) => {
   const data: SimpleFeatureToggleResponse = {
     googleTagManagerEnabled: !!process.env.TAG_MANAGER_ID,
 
