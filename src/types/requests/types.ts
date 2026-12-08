@@ -7,6 +7,12 @@ export class APIResponseError extends Error {
   }
 }
 
+// The body our API routes always send back when a request fails
+export type ApiErrorMessage = {
+  status: number
+  message: string
+}
+
 export type ApiResponseType<T> = {
   success: boolean
   response: T | null

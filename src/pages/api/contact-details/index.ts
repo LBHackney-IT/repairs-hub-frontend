@@ -36,14 +36,7 @@ export default authoriseServiceAPIRequest(
       }
     }
 
-    try {
-      const data = await externalAPIRequest(req)
-      res.status(HttpStatus.OK).json(data)
-    } catch (error) {
-      const errorToThrow: Error & { response?: unknown } = new Error(error)
-
-      errorToThrow.response = error.response
-      throw errorToThrow
-    }
+    const data = await externalAPIRequest(req)
+    res.status(HttpStatus.OK).json(data)
   }
 )

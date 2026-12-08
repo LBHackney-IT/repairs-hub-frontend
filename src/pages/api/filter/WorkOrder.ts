@@ -21,23 +21,13 @@ export default authoriseServiceAPIRequest(
 
     req.query = { path: ['filter', 'WorkOrder'] }
 
-    try {
-      const data = await serviceAPIRequest(req)
+    const data = await serviceAPIRequest(req)
 
-      // `private` as the options depend on the signed in user, and
-      // `Vary: Cookie` stops them being reused if someone else signs in
-      res.setHeader(
-        'Cache-Control',
-        `private, max-age=${FOUR_HOURS_IN_SECONDS}`
-      )
-      res.setHeader('Vary', 'Cookie')
+    // `private` as the options depend on the signed in user, and
+    // `Vary: Cookie` stops them being reused if someone else signs in
+    res.setHeader('Cache-Control', `private, max-age=${FOUR_HOURS_IN_SECONDS}`)
+    res.setHeader('Vary', 'Cookie')
 
-      res.status(HttpStatus.OK).json(data)
-    } catch (error) {
-      const errorToThrow: Error & { response?: unknown } = new Error(error)
-
-      errorToThrow.response = error.response
-      throw errorToThrow
-    }
+    res.status(HttpStatus.OK).json(data)
   }
 )

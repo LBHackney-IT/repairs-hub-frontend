@@ -1,11 +1,11 @@
 import axios from 'axios'
-import type { AxiosResponse } from 'axios'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import * as HttpStatus from 'http-status-codes'
 import { getApiToken, getAuthenticatedUser } from './auth/auth'
 import { paramsSerializer } from './urls'
 import logger from 'loglevel'
 import { getErrorMessageFromResponseData } from './errorHandling/formatErrorMessage'
+import type { ApiErrorMessage } from '../types/requests/types'
 
 const {
   REPAIRS_SERVICE_API_URL,
@@ -24,12 +24,6 @@ type ApiRouteHandler = (
   res: NextApiResponse,
   user: AuthenticatedUser
 ) => unknown
-
-// What axios (or the wrapped Error from `apiRequest`) gives us on failure
-type ApiError = Error & {
-  response?: AxiosResponse
-  request?: unknown
-}
 
 const apiRequest = async (
   request: NextApiRequest,
@@ -58,26 +52,21 @@ const apiRequest = async (
 
   const url = buildUrl(path)
 
-  try {
-    const { data, status } = await axios({
-      method: request.method,
-      headers,
-      url,
-      params: queryParams,
-      paramsSerializer,
-      ...(request.body && { data: request.body }),
-    })
+  // Errors are left to propagate as they are: authoriseServiceAPIRequest
+  // logs them and turns them into the response sent to the client
+  const { data, status } = await axios({
+    method: request.method,
+    headers,
+    url,
+    params: queryParams,
+    paramsSerializer,
+    ...(request.body && { data: request.body }),
+  })
 
-    // Method, URL and status only: no headers, params, or bodies
-    logger.info(`${label} ${request.method} ${url}: ${status}`)
+  // Method, URL and status only: no headers, params, or bodies
+  logger.info(`${label} ${request.method} ${url}: ${status}`)
 
-    return data
-  } catch (error) {
-    const errorToThrow: ApiError = new Error(error)
-
-    errorToThrow.response = error.response
-    throw errorToThrow
-  }
+  return data
 }
 
 export const externalAPIRequest = (request: NextApiRequest) =>
@@ -92,52 +81,80 @@ export const serviceAPIRequest = (request: NextApiRequest) =>
     buildUrl: (path) => `${REPAIRS_SERVICE_API_URL}/${path?.join('/')}`,
   })
 
+// Thrown by an API route to send a specific error to the client, e.g. when
+// a non-HTTP service (such as DRS) fails
+export class ApiRouteError extends Error {
+  status: number
+
+  constructor(status: number, message: string) {
+    super(message)
+    this.name = 'ApiRouteError'
+    this.status = status
+  }
+}
+
+// Logs anything thrown while handling an API route and turns it into the
+// ApiErrorMessage sent to the client
+const toApiErrorMessage = (error: unknown): ApiErrorMessage => {
+  if (error instanceof ApiRouteError) {
+    logger.error(`API route error: ${error.status}`, error.message)
+
+    return { status: error.status, message: error.message }
+  }
+
+  if (!axios.isAxiosError(error)) {
+    logger.error('Unexpected error handling API request', error)
+
+    return {
+      status: HttpStatus.INTERNAL_SERVER_ERROR,
+      message: 'Unexpected error handling the request',
+    }
+  }
+
+  // Method and URL only, as for successful requests: no params or headers
+  const target = `${error.config?.method?.toUpperCase()} ${error.config?.url}`
+
+  if (!error.response) {
+    // e.g. a timeout or the connection being refused
+    logger.error(`API request ${target} got no response`, error.code)
+
+    return {
+      status: HttpStatus.BAD_GATEWAY,
+      message: 'No response received from the API',
+    }
+  }
+
+  const { status, data } = error.response
+
+  logger.error(`API request ${target} failed`, JSON.stringify({ status, data }))
+
+  return {
+    status,
+    // A readable string, whatever shape the API sent
+    message: getErrorMessageFromResponseData(data) ?? 'API error',
+  }
+}
+
 export const authoriseServiceAPIRequest = (callBack: ApiRouteHandler) => {
   return async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       const user = await getAuthenticatedUser(req)
 
       if (!user) {
-        return res
-          .status(HttpStatus.UNAUTHORIZED)
-          .json({ message: 'Auth cookie missing.' })
+        const errorMessage: ApiErrorMessage = {
+          status: HttpStatus.UNAUTHORIZED,
+          message: 'Auth cookie missing.',
+        }
+
+        return res.status(errorMessage.status).json(errorMessage)
       }
 
       // Call the function defined in the API route
       return await callBack(req, res, user)
     } catch (error) {
-      const apiError: ApiError = error
-      const errorResponse = apiError.response
+      const errorMessage = toApiErrorMessage(error)
 
-      if (errorResponse) {
-        const target = `${errorResponse.request?.method} ${errorResponse.request?.path}`
-        logger.error(
-          `Service API response for ${target} ERROR`,
-          JSON.stringify({
-            status: errorResponse?.status,
-            data: errorResponse?.data,
-          })
-        )
-
-        // Always a readable string, whatever shape the service API sent
-        const message =
-          getErrorMessageFromResponseData(errorResponse.data) ??
-          (errorResponse.status === HttpStatus.NOT_FOUND
-            ? 'Resource not found'
-            : 'Service API error')
-
-        res.status(errorResponse.status).json({ message })
-      } else if (apiError.request) {
-        logger.error('Cannot connect to Service API')
-        res
-          .status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .json({ message: 'No response received from Service API' })
-      } else {
-        logger.error('API Client could not setup request', apiError.message)
-        res
-          .status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .json({ message: 'API Client request setup error' })
-      }
+      return res.status(errorMessage.status).json(errorMessage)
     }
   }
 }
