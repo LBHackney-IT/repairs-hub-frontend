@@ -4,7 +4,7 @@ import * as HttpStatus from 'http-status-codes'
 import { getApiToken, getAuthenticatedUser } from './auth/auth'
 import { paramsSerializer } from './urls'
 import logger from 'loglevel'
-import { getErrorMessageFromResponseData } from './errorHandling/formatErrorMessage'
+import { getErrorMessageFromResponseData } from './errorHandling/getErrorMessageFromResponseData'
 import type { ApiErrorMessage } from '../types/requests/types'
 
 const {
@@ -130,8 +130,7 @@ const toApiErrorMessage = (error: unknown): ApiErrorMessage => {
 
   return {
     status,
-    // A readable string, whatever shape the API sent
-    message: getErrorMessageFromResponseData(data) ?? 'API error',
+    message: getErrorMessageFromResponseData(data),
   }
 }
 
