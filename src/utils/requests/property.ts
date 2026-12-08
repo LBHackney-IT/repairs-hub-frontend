@@ -84,9 +84,7 @@ export const getCautionaryAlertsRequest = async (
       success: false,
       response: null,
       error: new APIResponseError(
-        e.response?.status === 404
-          ? `Error loading alerts status: ${e.response?.status} with message: ${e.response?.data?.message}`
-          : formatRequestErrorMessage(e)
+        formatRequestErrorMessage(e, 'loading alerts')
       ),
     }
   }
@@ -117,7 +115,7 @@ export const getLegalDisrepairStatusRequest = async (
       success: false,
       response: null,
       error: new APIResponseError(
-        `Error loading legal disrepair status: ${e.response?.status} with message: ${e.response?.data?.message}`
+        formatRequestErrorMessage(e, 'loading legal disrepair status')
       ),
     }
   }

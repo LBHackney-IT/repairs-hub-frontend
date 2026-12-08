@@ -5,6 +5,7 @@ import * as HttpStatus from 'http-status-codes'
 import { getApiToken, getAuthenticatedUser } from './auth/auth'
 import { paramsSerializer } from './urls'
 import logger from 'loglevel'
+import { getErrorMessageFromResponseData } from './errorHandling/formatErrorMessage'
 
 const {
   REPAIRS_SERVICE_API_URL,
@@ -118,15 +119,14 @@ export const authoriseServiceAPIRequest = (callBack: ApiRouteHandler) => {
           })
         )
 
-        if (errorResponse?.status === HttpStatus.NOT_FOUND) {
-          res
-            .status(HttpStatus.NOT_FOUND)
-            .json({ message: errorResponse?.data || 'Resource not found' })
-        } else {
-          res
-            .status(errorResponse?.status)
-            .json({ message: errorResponse?.data || 'Service API error' })
-        }
+        // Always a readable string, whatever shape the service API sent
+        const message =
+          getErrorMessageFromResponseData(errorResponse.data) ??
+          (errorResponse.status === HttpStatus.NOT_FOUND
+            ? 'Resource not found'
+            : 'Service API error')
+
+        res.status(errorResponse.status).json({ message })
       } else if (apiError.request) {
         logger.error('Cannot connect to Service API')
         res

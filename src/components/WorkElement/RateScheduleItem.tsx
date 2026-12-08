@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ErrorMessage from '../Errors/ErrorMessage'
 import { DataList, TextInput } from '../Form'
 import { useRouter } from 'next/router'
+import { formatRequestErrorMessage } from '@/utils/errorHandling/formatErrorMessage'
 
 interface RateScheduleItemProps {
   onRateScheduleItemChange?: any
@@ -77,9 +78,7 @@ const RateScheduleItem = ({
           .catch((e) => {
             setSorCodes([])
             console.error('An error has occured:', e.response)
-            setSorCodesError(
-              `Oops an error occurred getting SOR codes with error status: ${e.response?.status}`
-            )
+            setSorCodesError(formatRequestErrorMessage(e, 'getting SOR codes'))
           })
       }, 500)
     }
@@ -139,7 +138,7 @@ const RateScheduleItem = ({
                   )
                 })
                 .catch((e) => {
-                  return `Oops an error occurred getting SOR codes with error status: ${e.response?.status}`
+                  return formatRequestErrorMessage(e, 'getting SOR codes')
                 })
             },
           })}
