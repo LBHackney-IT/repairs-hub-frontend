@@ -24,7 +24,7 @@ export const usePropertyBoilerHouse = (boilerHouseId: string) => {
         console.error(error)
 
         setBoilerHouseError(
-          formatRequestErrorMessage(error, 'loading boiler house details')
+          formatRequestErrorMessage(error, 'load boiler house details')
         )
       })
       .finally(() => {

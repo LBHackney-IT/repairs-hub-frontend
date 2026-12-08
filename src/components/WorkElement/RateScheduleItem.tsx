@@ -78,7 +78,7 @@ const RateScheduleItem = ({
           .catch((e) => {
             setSorCodes([])
             console.error('An error has occured:', e.response)
-            setSorCodesError(formatRequestErrorMessage(e, 'getting SOR codes'))
+            setSorCodesError(formatRequestErrorMessage(e, 'get SOR codes'))
           })
       }, 500)
     }
@@ -138,7 +138,7 @@ const RateScheduleItem = ({
                   )
                 })
                 .catch((e) => {
-                  return formatRequestErrorMessage(e, 'getting SOR codes')
+                  return formatRequestErrorMessage(e, 'get SOR codes')
                 })
             },
           })}

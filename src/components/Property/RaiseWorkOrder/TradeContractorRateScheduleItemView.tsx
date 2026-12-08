@@ -250,9 +250,7 @@ const TradeContractorRateScheduleItemView = (props: Props) => {
       setContractors([])
       setContractorReference('')
       console.error('An error has occured:', e.response)
-      setGetContractorsError(
-        formatRequestErrorMessage(e, 'getting contractors')
-      )
+      setGetContractorsError(formatRequestErrorMessage(e, 'get contractors'))
     }
 
     setLoadingContractors(false)
@@ -275,9 +273,7 @@ const TradeContractorRateScheduleItemView = (props: Props) => {
     } catch (e) {
       setBudgetCodes([])
       console.error('An error has occured:', e.response)
-      setGetBudgetCodesError(
-        formatRequestErrorMessage(e, 'getting budget codes')
-      )
+      setGetBudgetCodesError(formatRequestErrorMessage(e, 'get budget codes'))
     } finally {
       setLoadingBudgetCodes(false)
     }
@@ -303,7 +299,7 @@ const TradeContractorRateScheduleItemView = (props: Props) => {
     } catch (e) {
       resetSORs()
       console.error('An error has occured:', e.response)
-      setGetSorCodesError(formatRequestErrorMessage(e, 'getting SOR codes'))
+      setGetSorCodesError(formatRequestErrorMessage(e, 'get SOR codes'))
     }
 
     setLoadingSorCodes(false)

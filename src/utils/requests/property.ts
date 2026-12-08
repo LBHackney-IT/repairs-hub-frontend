@@ -83,9 +83,7 @@ export const getCautionaryAlertsRequest = async (
     return {
       success: false,
       response: null,
-      error: new APIResponseError(
-        formatRequestErrorMessage(e, 'loading alerts')
-      ),
+      error: new APIResponseError(formatRequestErrorMessage(e, 'load alerts')),
     }
   }
 }
@@ -115,7 +113,7 @@ export const getLegalDisrepairStatusRequest = async (
       success: false,
       response: null,
       error: new APIResponseError(
-        formatRequestErrorMessage(e, 'loading legal disrepair status')
+        formatRequestErrorMessage(e, 'load legal disrepair status')
       ),
     }
   }

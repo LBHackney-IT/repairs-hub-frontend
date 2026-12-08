@@ -22,7 +22,7 @@ const uploadFilesToS3 = async (
   } catch (error) {
     return {
       success: false,
-      error: formatRequestErrorMessage(error, 'uploading photos'),
+      error: formatRequestErrorMessage(error, 'upload photos'),
     }
   }
 

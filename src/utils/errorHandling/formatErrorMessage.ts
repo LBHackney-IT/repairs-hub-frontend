@@ -40,20 +40,18 @@ const getRequestErrorDetails = (
 }
 
 // The single format for request error messages shown to users, e.g.
-// "Oops an error occurred getting SOR codes with error status: 500 with
-// message: ...". `context` optionally describes what was being done.
+// "Couldn't get SOR codes: Work order not found (404)". `action` optionally
+// says what was being done, as a verb phrase ("get SOR codes"); without it
+// the message starts "Request failed".
 export const formatRequestErrorMessage = (
   error: unknown,
-  context?: string
+  action?: string
 ): string => {
   const { status, message } = getRequestErrorDetails(error)
 
-  return [
-    'Oops an error occurred',
-    context,
-    status && `with error status: ${status}`,
-    message && `with message: ${message}`,
-  ]
-    .filter(Boolean)
-    .join(' ')
+  const summary = action ? `Couldn't ${action}` : 'Request failed'
+  const reason = message ? `: ${message}` : ''
+  const code = status ? ` (${status})` : ''
+
+  return `${summary}${reason}${code}`
 }
