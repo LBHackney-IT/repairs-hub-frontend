@@ -1,13 +1,10 @@
 import * as HttpStatus from 'http-status-codes'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { createDRSSession } from '@/utils/scheduling/drs/webServices/sessions'
-import {
-  ApiRouteError,
-  authoriseServiceAPIRequest,
-} from '@/utils/serviceApiClient'
-import { captureException } from '@sentry/nextjs'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
+import { ApiRouteError } from '@/utils/apiRouteErrors'
 
-export default authoriseServiceAPIRequest(
+export default authenticatedApiRoute(
   async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       const data = {
@@ -16,13 +13,13 @@ export default authoriseServiceAPIRequest(
 
       res.status(HttpStatus.OK).json(data)
     } catch (e) {
-      captureException(e)
-
-      console.error(`Cannot create DRS Web Services session with error: ${e}`)
-
+      // A failure of DRS rather than of this request, so 502 whatever DRS
+      // returned (a 401 from DRS isn't the user's session expiring). The
+      // details are logged and reported to Sentry from `cause`.
       throw new ApiRouteError(
-        e?.status ?? HttpStatus.INTERNAL_SERVER_ERROR,
-        `Unable to connect to DRS Web Services to allow scheduling of this order (${e})`
+        HttpStatus.BAD_GATEWAY,
+        'Unable to connect to DRS Web Services to allow scheduling of this order',
+        { cause: e }
       )
     }
   }

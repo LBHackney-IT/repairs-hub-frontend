@@ -134,7 +134,7 @@ A few examples:
 
 ### The Node API
 
-Next.js also lets you write API routes, and we use that to forward requests on to other APIs once the user has been authorised. Every route is wrapped in `authoriseServiceAPIRequest` (`src/utils/serviceApiClient.ts`), which replies with a 401 when there's no valid session. Anything the frontend requests under `/api` is handled by a file in `src/pages/api`. Most of the time that's the catch-all route, `src/pages/api/[...path].ts`, which passes the request straight on to the Service API. It handles anything that doesn't match a more specific route.
+Next.js also lets you write API routes, and we use that to forward requests on to other APIs once the user has been authorised. Every route is wrapped in `authenticatedApiRoute` (`src/utils/authenticatedApiRoute.ts`), which replies with a 401 when there's no valid session, and turns anything a route throws into a `{ status, message }` error response (`src/utils/apiRouteErrors.ts`). Anything the frontend requests under `/api` is handled by a file in `src/pages/api`. Most of the time that's the catch-all route, `src/pages/api/[...path].ts`, which passes the request straight on to the Service API. It handles anything that doesn't match a more specific route.
 
 We have a few more specific routes where we need to do something extra, like feature toggling, hiding data from some roles, URL-encoding, or calling an API other than the Service API:
 

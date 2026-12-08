@@ -1,15 +1,13 @@
 import * as HttpStatus from 'http-status-codes'
 import type { NextApiRequest, NextApiResponse } from 'next'
-import {
-  serviceAPIRequest,
-  authoriseServiceAPIRequest,
-} from '@/utils/serviceApiClient'
+import { serviceAPIRequest } from '@/utils/apiClients'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
 
 const FOUR_HOURS_IN_SECONDS = 4 * 60 * 60
 
 // The work order filter options change very rarely, so the browser can reuse
 // the response (including across page reloads)
-export default authoriseServiceAPIRequest(
+export default authenticatedApiRoute(
   async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method !== 'GET') {
       res.setHeader('Allow', 'GET')

@@ -4,6 +4,7 @@ import loglevel from 'loglevel'
 import { createRequest, createResponse } from 'node-mocks-http'
 import { getApiToken, getAuthenticatedUser } from './auth/auth'
 import { paramsSerializer } from './urls'
+import { authenticatedApiRoute } from './authenticatedApiRoute'
 
 jest.mock('axios')
 jest.mock('./auth/auth')
@@ -17,19 +18,19 @@ const mockGetApiToken = jest.mocked(getApiToken)
 const mockGetAuthenticatedUser = jest.mocked(getAuthenticatedUser)
 
 // The module reads these when it loads, so set them before importing it
-let client: typeof import('./serviceApiClient')
+let client: typeof import('./apiClients')
 
 beforeAll(async () => {
   process.env.REPAIRS_SERVICE_API_URL = SERVICE_URL
   process.env.REPAIRS_SERVICE_API_KEY = API_KEY
-  client = await import('./serviceApiClient')
+  client = await import('./apiClients')
 })
 
 // An axios failure that did, or did not, get a response from the server
 const axiosError = (properties: object = {}) =>
   Object.assign(new Error('axios failure'), properties)
 
-describe('serviceApiClient', () => {
+describe('apiClients', () => {
   let info: jest.SpyInstance
   let error: jest.SpyInstance
 
@@ -194,7 +195,7 @@ describe('serviceApiClient', () => {
     })
   })
 
-  describe('authoriseServiceAPIRequest', () => {
+  describe('authenticatedApiRoute', () => {
     const user = { name: 'Ada', hasAnyPermissions: true }
     const callback = jest.fn()
 
@@ -202,7 +203,7 @@ describe('serviceApiClient', () => {
       const req = createRequest()
       const res = createResponse()
 
-      const result = await client.authoriseServiceAPIRequest(handler)(req, res)
+      const result = await authenticatedApiRoute(handler)(req, res)
 
       return { req, res, result }
     }

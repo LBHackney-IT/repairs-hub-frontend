@@ -1,11 +1,9 @@
 import * as HttpStatus from 'http-status-codes'
 import type { NextApiRequest, NextApiResponse } from 'next'
-import {
-  authoriseServiceAPIRequest,
-  externalAPIRequest,
-} from '@/utils/serviceApiClient'
+import { externalAPIRequest } from '@/utils/apiClients'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
 
-export default authoriseServiceAPIRequest(
+export default authenticatedApiRoute(
   async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method !== 'DELETE' && req.method !== 'PATCH') return
 

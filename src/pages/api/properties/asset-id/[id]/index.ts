@@ -1,11 +1,9 @@
 import * as HttpStatus from 'http-status-codes'
 import type { NextApiRequest, NextApiResponse } from 'next'
-import {
-  authoriseServiceAPIRequest,
-  serviceAPIRequest,
-} from '@/utils/serviceApiClient'
+import { serviceAPIRequest } from '@/utils/apiClients'
+import { authenticatedApiRoute } from '@/utils/authenticatedApiRoute'
 
-export default authoriseServiceAPIRequest(
+export default authenticatedApiRoute(
   async (req: NextApiRequest, res: NextApiResponse) => {
     req.query = { path: ['properties', 'guid-pk', req.query.id as string] }
 
