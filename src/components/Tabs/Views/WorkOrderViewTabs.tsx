@@ -26,6 +26,7 @@ interface Props {
   appointmentDetails: WorkOrderAppointmentDetails
   appointmentDetailsError: string | null
   loadingAppointmentDetails: boolean
+  onNoteAdded: () => void
 }
 
 const WorkOrderViewTabs = (props: Props) => {
@@ -40,6 +41,7 @@ const WorkOrderViewTabs = (props: Props) => {
     appointmentDetails,
     appointmentDetailsError,
     loadingAppointmentDetails,
+    onNoteAdded,
   } = props
 
   const { user } = useContext(UserContext)
@@ -62,6 +64,7 @@ const WorkOrderViewTabs = (props: Props) => {
       appointmentDetails={appointmentDetails}
       appointmentDetailsError={appointmentDetailsError}
       loadingAppointmentDetails={loadingAppointmentDetails}
+      onNoteAdded={onNoteAdded}
     />
   )
 }
