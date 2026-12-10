@@ -90,6 +90,26 @@ describe('PrintJobTicketDetails component', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
+  it('lists each type of cautionary alert once', () => {
+    const { getByText } = render(
+      <PrintJobTicketDetails
+        workOrder={new WorkOrder({ reference: '100' })}
+        appointmentDetails={
+          new WorkOrderAppointmentDetails({
+            operatives: [],
+            appointment: null,
+          })
+        }
+        property={property}
+        tasksAndSors={tasksAndSors}
+        alerts={[{ type: 'DIS' }, { type: 'VA' }, { type: 'DIS' }]}
+        notes={[]}
+      />
+    )
+
+    expect(getByText('DIS, VA')).toBeInTheDocument()
+  })
+
   describe('notes', () => {
     const renderNotes = (notes, props = {}) =>
       render(
