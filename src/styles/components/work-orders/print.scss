@@ -6,11 +6,6 @@
 }
 
 .print-work-order {
-  #rear-image {
-    width: 100%;
-    height: 100%;
-  }
-
   @media screen {
     display: none;
   }
@@ -94,6 +89,22 @@
 
       thead {
         border-bottom: 1px solid black;
+      }
+    }
+
+    .notes {
+      border-top: 1px solid black;
+
+      .note {
+        padding: 8px 0;
+        border-bottom: 1px solid grey;
+      }
+
+      p {
+        margin: 0;
+        // Keeps the line breaks typed into a note, and wraps long links
+        white-space: pre-line;
+        overflow-wrap: anywhere;
       }
     }
 

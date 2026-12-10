@@ -19,6 +19,7 @@ interface Props {
 
   appointmentDetailsError?: string | null
   loadingAppointmentDetails?: boolean
+  onNoteAdded?: () => void
 }
 
 const Tabs = (props: Props) => {
@@ -34,6 +35,7 @@ const Tabs = (props: Props) => {
     appointmentDetails,
     appointmentDetailsError,
     loadingAppointmentDetails,
+    onNoteAdded,
   } = props
 
   const router = useRouter()
@@ -106,6 +108,7 @@ const Tabs = (props: Props) => {
           appointmentDetailsError={appointmentDetailsError}
           loadingAppointmentDetails={loadingAppointmentDetails}
           setActiveTab={handleSelectTab}
+          onNoteAdded={onNoteAdded}
         />
       </div>
     </div>
