@@ -53,6 +53,7 @@ describe('PrintJobTicketDetails component', () => {
         property={property}
         tasksAndSors={tasksAndSors}
         alerts={alerts}
+        notes={[]}
       />
     )
     expect(asFragment()).toMatchSnapshot()
@@ -83,8 +84,85 @@ describe('PrintJobTicketDetails component', () => {
         property={property}
         tasksAndSors={tasksAndSors}
         alerts={alerts}
+        notes={[]}
       />
     )
     expect(asFragment()).toMatchSnapshot()
+  })
+
+  describe('notes', () => {
+    const renderNotes = (notes, props = {}) =>
+      render(
+        <PrintJobTicketDetails
+          workOrder={
+            new WorkOrder({
+              reference: '100',
+              closedDated: '2021-01-20T10:00:00',
+              paymentType: 'Bonus',
+            })
+          }
+          appointmentDetails={
+            new WorkOrderAppointmentDetails({
+              operatives: [{ name: 'operative 1', jobPercentage: 100 }],
+              appointment: null,
+            })
+          }
+          property={property}
+          tasksAndSors={tasksAndSors}
+          alerts={alerts}
+          notes={notes}
+          {...props}
+        />
+      )
+
+    const completionNote = {
+      note: 'All fixed',
+      noteGeneratedOnFrontend: true,
+      typeCode: '0',
+      otherType: 'completed',
+    }
+
+    it('prints the full message for a completion note', () => {
+      const { getByText } = renderNotes([completionNote])
+
+      expect(
+        getByText(
+          /^Closed - Completed: 20 January 2021.*10:00 - All fixed - Assigned operatives operative 1: 100% - Bonus calculation$/
+        )
+      ).toBeInTheDocument()
+    })
+
+    it('prints a completion note as pending when the work order needs approval', () => {
+      const { getByText } = renderNotes([completionNote], {
+        requiresApprovalToComplete: true,
+      })
+
+      expect(
+        getByText(
+          /^Closed - Completion pending approval: 20 January 2021.*10:00 - All fixed - Assigned operatives operative 1: 100%$/
+        )
+      ).toBeInTheDocument()
+    })
+
+    it('shows the date and author of each note, when they are known', () => {
+      const time = new Date('2021-02-08T15:05:00')
+
+      const { container } = renderNotes([
+        { note: 'Both', time, user: 'Random User' },
+        { note: 'No author', time, user: null },
+        { note: 'No date', time: null, user: 'Random User' },
+      ])
+
+      expect(
+        Array.from(
+          container.querySelectorAll('.note p:first-child'),
+          (info) => info.textContent
+        )
+      ).toEqual([
+        '8 Feb 2021, 15:05 by Random User',
+        '8 Feb 2021, 15:05',
+        '— by Random User',
+      ])
+    })
   })
 })

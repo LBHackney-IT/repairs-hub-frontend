@@ -348,8 +348,19 @@ exports[`PrintJobTicketDetails component Renders the PrintJobTicketDetails compo
       </table>
     </div>
     <div
-      id="rear-image-container"
-    />
+      class="govuk-!-margin-top-4"
+    >
+      <h3
+        class="lbh-heading-h3 display-inline govuk-!-font-weight-bold"
+      >
+        Notes
+      </h3>
+      <p
+        class="lbh-body-s"
+      >
+        There are no notes for this work order.
+      </p>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -699,8 +710,19 @@ exports[`PrintJobTicketDetails component Renders the PrintJobTicketDetails compo
       </table>
     </div>
     <div
-      id="rear-image-container"
-    />
+      class="govuk-!-margin-top-4"
+    >
+      <h3
+        class="lbh-heading-h3 display-inline govuk-!-font-weight-bold"
+      >
+        Notes
+      </h3>
+      <p
+        class="lbh-body-s"
+      >
+        There are no notes for this work order.
+      </p>
+    </div>
   </div>
 </DocumentFragment>
 `;
