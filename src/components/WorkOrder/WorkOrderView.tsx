@@ -125,27 +125,28 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
             <SpinnerWithLabel label="Fetching work order…" />
           </div>
         )}
-
-        {/* The tabs are mounted straight away, but kept hidden until the
-            details above are ready, so the open tab loads its data in parallel
-            instead of only starting once it becomes visible */}
-        {!workOrderError && (
-          <div style={detailsReady ? undefined : { display: 'none' }}>
-            <WorkOrderViewTabs
-              propertyReference={propertyReference}
-              workOrderReference={workOrderReference}
-              tasksAndSors={tasksAndSors}
-              tasksAndSorsLoading={tasksLoading}
-              tasksAndSorsError={tasksError}
-              budgetCode={workOrder?.budgetCode}
-              workOrder={workOrder}
-              appointmentDetails={appointmentDetails}
-              appointmentDetailsError={appointmentDetailsError}
-              loadingAppointmentDetails={loadingAppointmentDetails}
-            />
-          </div>
-        )}
       </div>
+
+      {/* The tabs are outside the print-hidden block above, so the open tab
+          (e.g. notes) prints along with the job ticket. They are mounted
+          straight away, but kept hidden until the details are ready, so the
+          open tab loads its data in parallel */}
+      {!workOrderError && (
+        <div style={detailsReady ? undefined : { display: 'none' }}>
+          <WorkOrderViewTabs
+            propertyReference={propertyReference}
+            workOrderReference={workOrderReference}
+            tasksAndSors={tasksAndSors}
+            tasksAndSorsLoading={tasksLoading}
+            tasksAndSorsError={tasksError}
+            budgetCode={workOrder?.budgetCode}
+            workOrder={workOrder}
+            appointmentDetails={appointmentDetails}
+            appointmentDetailsError={appointmentDetailsError}
+            loadingAppointmentDetails={loadingAppointmentDetails}
+          />
+        </div>
+      )}
 
       {/* Only displayed for print media */}
       {canPrint && (
