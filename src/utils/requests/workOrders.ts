@@ -13,6 +13,7 @@ import { VariationResponseObject } from '../../types/variations/types'
 import { closeWorkOrderDataRequest } from '../hact/workOrderComplete/closeWorkOrder'
 import { buildCancelWorkOrderFormData } from '../hact/workOrderComplete/cancelWorkOrderForm'
 import { buildScheduleWorkOrderFormData } from '../hact/workOrderSchedule/raiseWorkOrderForm'
+import { Note } from '../../components/WorkOrder/Notes/types'
 
 export const getAppointmentDetailsRequest = async (
   workOrderReference: string
@@ -304,6 +305,24 @@ export const fetchWorkOrderNotesRequest = (workOrderReference: string) =>
     method: 'get',
     path: `/api/workOrders/${workOrderReference}/notes`,
   })
+
+export const getWorkOrderNotesRequest = async (
+  workOrderReference: string
+): Promise<ApiResponseType<Note[]>> => {
+  try {
+    const notes = await fetchWorkOrderNotesRequest(workOrderReference)
+
+    return { success: true, response: notes, error: null }
+  } catch (e) {
+    console.error('An error has occurred:', e.response)
+
+    return {
+      success: false,
+      response: null,
+      error: new APIResponseError(formatRequestErrorMessage(e)),
+    }
+  }
+}
 
 export const fetchWorkOrderHierarchyRequest = (workOrderReference: string) =>
   frontEndApiRequest<WorkOrderHierarchy>({
