@@ -223,7 +223,7 @@ const PrintJobTicketDetails = (props: Props) => {
         </div>
       </div>
 
-      {cautionaryAlertsType && <WarningText text={cautionaryAlertsType()} />}
+      {alerts.length > 0 && <WarningText text={cautionaryAlertsType()} />}
 
       <hr />
 
