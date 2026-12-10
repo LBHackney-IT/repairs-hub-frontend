@@ -6,6 +6,8 @@ import { CautionaryAlert } from '../../models/cautionaryAlerts'
 import { WorkOrderAppointmentDetails } from '../../models/workOrderAppointmentDetails'
 import { WorkOrderTasks } from '../../models/workOrderTasks'
 import { Property } from '../../models/propertyTenure'
+import { Note } from './Notes/types'
+import generateMessage from './Notes/NoteContent/CompletedNoteContent/generateMessage'
 
 interface Props {
   workOrder: WorkOrder
@@ -13,6 +15,8 @@ interface Props {
   property: Property
   tasksAndSors: WorkOrderTasks[]
   alerts: CautionaryAlert[]
+  notes: Note[]
+  requiresApprovalToComplete?: boolean
 }
 
 const PrintJobTicketDetails = (props: Props) => {
@@ -22,6 +26,8 @@ const PrintJobTicketDetails = (props: Props) => {
     property,
     alerts,
     tasksAndSors,
+    notes,
+    requiresApprovalToComplete,
   } = props
 
   const cautionaryAlertsType = () => {
@@ -34,6 +40,25 @@ const PrintJobTicketDetails = (props: Props) => {
   const readOnly = CLOSED_STATUS_DESCRIPTIONS_FOR_OPERATIVES.includes(
     workOrder.status
   )
+  // Completion notes only hold the user's comments, so the rest of the message
+  // is built from the work order
+  const noteText = (note: Note) => {
+    const isCompletionNote =
+      note.noteGeneratedOnFrontend &&
+      note.typeCode.toString() === '0' &&
+      note.otherType === 'completed'
+
+    if (!isCompletionNote) return note.note
+
+    return generateMessage(
+      note.note,
+      new Date(workOrder.closedDated),
+      appointmentDetails.operatives,
+      workOrder.paymentType,
+      requiresApprovalToComplete
+    )
+  }
+
   return (
     <div className="print-work-order">
       <div>
@@ -265,7 +290,27 @@ const PrintJobTicketDetails = (props: Props) => {
         </table>
       </div>
 
-      <div id="rear-image-container"></div>
+      <div className="govuk-!-margin-top-4">
+        <h3 className="lbh-heading-h3 display-inline govuk-!-font-weight-bold">
+          Notes
+        </h3>
+
+        {notes.length === 0 ? (
+          <p className="lbh-body-s">There are no notes for this work order.</p>
+        ) : (
+          <div className="notes govuk-!-margin-top-6">
+            {notes.map((note, index) => (
+              <div key={index} className="note">
+                <p className="lbh-body-xs">
+                  {note.time ? formatDateTime(note.time) : '—'}
+                  {note.user && ` by ${note.user}`}
+                </p>
+                <p className="lbh-body-s">{noteText(note)}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

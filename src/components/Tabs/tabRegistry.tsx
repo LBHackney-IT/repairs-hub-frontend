@@ -23,6 +23,7 @@ interface TabComponentProps {
 
   tabName: string
   setActiveTab: (tab: string) => void
+  onNoteAdded?: () => void
 }
 
 interface TabDefinition {

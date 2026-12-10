@@ -21,6 +21,7 @@ interface Props {
   loadingAppointmentDetails: boolean
 
   setActiveTab: (tabName: TabName) => void
+  onNoteAdded?: () => void
 }
 
 const NotesView = (props: Props) => {
@@ -32,6 +33,7 @@ const NotesView = (props: Props) => {
     appointmentDetails,
     appointmentDetailsError,
     loadingAppointmentDetails,
+    onNoteAdded,
   } = props
 
   const [featureToggles, loadingFeatureToggles] = useSimpleFeatureToggles()
@@ -47,6 +49,8 @@ const NotesView = (props: Props) => {
       await postJobStatusUpdateRequest(formData)
       setDisplayForm(false)
       getNotesView(workOrderReference)
+      // The print ticket holds its own copy of the notes
+      onNoteAdded?.()
     } catch (e) {
       console.error(e)
       setError(formatRequestErrorMessage(e))

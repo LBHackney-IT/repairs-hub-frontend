@@ -11,8 +11,8 @@ import { useWorkOrderDetails } from '@/requests/hooks/useWorkOrderDetails'
 import { useWorkOrderTasks } from '@/requests/hooks/useWorkOrderTasks'
 import { usePropertyTenure } from '@/requests/hooks/usePropertyTenure'
 import { useCautionaryAlerts } from '@/requests/hooks/useCautionaryAlerts'
-
-const { NEXT_PUBLIC_STATIC_IMAGES_BUCKET_URL } = process.env
+import { useWorkOrderNotes } from '@/requests/hooks/useWorkOrderNotes'
+import { useSimpleFeatureToggles } from '@/root/src/hooks/useSimpleFeatureToggle'
 
 interface Props {
   workOrderReference: string
@@ -54,6 +54,16 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
     error: appointmentDetailsError,
   } = useAppointmentDetails(workOrderReference)
 
+  const {
+    notes,
+    isLoading: notesLoading,
+    error: notesError,
+    refetch: refetchNotes,
+  } = useWorkOrderNotes(workOrderReference)
+
+  // Changes the wording of the completion note on the print ticket
+  const [featureToggles, loadingFeatureToggles] = useSimpleFeatureToggles()
+
   // The print ticket needs all of the data, so printing waits for it
   const canPrint =
     !!workOrder &&
@@ -62,6 +72,9 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
     !tasksLoading &&
     !tasksError &&
     !alertsLoading &&
+    !notesLoading &&
+    !notesError &&
+    !loadingFeatureToggles &&
     !loadingAppointmentDetails &&
     !appointmentDetailsError
 
@@ -71,19 +84,7 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
       return
     }
 
-    if (document.getElementById('rear-image')) {
-      window.print()
-    } else {
-      const workOrderRearImage = document.createElement('img')
-      workOrderRearImage.src = `${NEXT_PUBLIC_STATIC_IMAGES_BUCKET_URL}/work-order-rear.png`
-      workOrderRearImage.id = 'rear-image'
-
-      workOrderRearImage.addEventListener('load', () => window.print())
-
-      document
-        .getElementById('rear-image-container')
-        .appendChild(workOrderRearImage)
-    }
+    window.print()
   }, [canPrint])
 
   // The details block waits for the work order and property so it appears in
@@ -125,28 +126,28 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
             <SpinnerWithLabel label="Fetching work order…" />
           </div>
         )}
-      </div>
 
-      {/* The tabs are outside the print-hidden block above, so the open tab
-          (e.g. notes) prints along with the job ticket. They are mounted
-          straight away, but kept hidden until the details are ready, so the
-          open tab loads its data in parallel */}
-      {!workOrderError && (
-        <div style={detailsReady ? undefined : { display: 'none' }}>
-          <WorkOrderViewTabs
-            propertyReference={propertyReference}
-            workOrderReference={workOrderReference}
-            tasksAndSors={tasksAndSors}
-            tasksAndSorsLoading={tasksLoading}
-            tasksAndSorsError={tasksError}
-            budgetCode={workOrder?.budgetCode}
-            workOrder={workOrder}
-            appointmentDetails={appointmentDetails}
-            appointmentDetailsError={appointmentDetailsError}
-            loadingAppointmentDetails={loadingAppointmentDetails}
-          />
-        </div>
-      )}
+        {/* The tabs are mounted straight away, but kept hidden until the
+            details above are ready, so the open tab loads its data in parallel
+            instead of only starting once it becomes visible */}
+        {!workOrderError && (
+          <div style={detailsReady ? undefined : { display: 'none' }}>
+            <WorkOrderViewTabs
+              propertyReference={propertyReference}
+              workOrderReference={workOrderReference}
+              tasksAndSors={tasksAndSors}
+              tasksAndSorsLoading={tasksLoading}
+              tasksAndSorsError={tasksError}
+              budgetCode={workOrder?.budgetCode}
+              workOrder={workOrder}
+              appointmentDetails={appointmentDetails}
+              appointmentDetailsError={appointmentDetailsError}
+              loadingAppointmentDetails={loadingAppointmentDetails}
+              onNoteAdded={refetchNotes}
+            />
+          </div>
+        )}
+      </div>
 
       {/* Only displayed for print media */}
       {canPrint && (
@@ -158,6 +159,11 @@ const WorkOrderView = ({ workOrderReference }: Props) => {
           property={property}
           tasksAndSors={tasksAndSors}
           alerts={alerts}
+          notes={notes}
+          requiresApprovalToComplete={
+            !!featureToggles?.enableCompletionApprovalStep &&
+            !!workOrder.requiresApprovalToComplete()
+          }
         />
       )}
     </>
